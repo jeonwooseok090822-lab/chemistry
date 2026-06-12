@@ -1,0 +1,584 @@
+/* ==========================================================================
+   StoichioLab CSS: Dark Neon Tech Lab & Cyberpunk Laboratory Theme
+   ========================================================================== */
+
+/* 1. 디자인 시스템 토큰 정의 */
+:root {
+    /* Color Palette */
+    --color-bg-deep: #0a0b10;
+    --color-bg-card: rgba(20, 22, 34, 0.6);
+    --color-border-neon: rgba(0, 242, 254, 0.25);
+    --color-border-neon-active: rgba(0, 242, 254, 0.7);
+    
+    /* Neon Glows */
+    --color-primary: #00f2fe;        /* Neon Blue */
+    --color-primary-glow: rgba(0, 242, 254, 0.35);
+    --color-secondary: #ff007f;      /* Neon Pink */
+    --color-secondary-glow: rgba(255, 0, 127, 0.35);
+    --color-accent: #f39c12;         /* Cyber Yellow */
+    --color-accent-glow: rgba(243, 156, 18, 0.35);
+    --color-success: #2ecc71;        /* Cyber Green */
+    --color-success-glow: rgba(46, 204, 113, 0.35);
+
+    /* Neutral Colors */
+    --color-text-main: #f5f5f7;
+    --color-text-muted: rgba(245, 245, 247, 0.6);
+    --color-text-dark: #1d1d1f;
+
+    /* Typo Scales */
+    --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-code: 'Orbit', monospace;
+
+    /* Border Radius & Shadow */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+    --radius-pill: 980px;
+    
+    --shadow-neon: 0 0 15px var(--color-primary-glow);
+    --shadow-neon-pink: 0 0 15px var(--color-secondary-glow);
+    --glass-blur: blur(16px) saturate(180%);
+}
+
+/* 2. 전역 스타일 및 초기화 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-deep);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 242, 254, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(255, 0, 127, 0.08) 0px, transparent 50%);
+    color: var(--color-text-main);
+    font-family: var(--font-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* 3. 레이아웃 구조 */
+.app-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 100vh;
+}
+
+/* 헤더 영역 */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px;
+    background: var(--color-bg-card);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-neon);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 0 8px var(--color-primary));
+}
+
+.logo h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo .highlight {
+    color: var(--color-primary);
+    text-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+.logo .badge {
+    font-family: var(--font-code);
+    font-size: 11px;
+    padding: 2px 8px;
+    background: rgba(0, 242, 254, 0.15);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    text-shadow: 0 0 4px var(--color-primary-glow);
+}
+
+.stage-selector-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stage-selector-container label {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.cyber-select {
+    background: rgba(10, 11, 16, 0.8);
+    border: 1px solid var(--color-border-neon);
+    color: var(--color-text-main);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-primary);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cyber-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-neon);
+}
+
+/* 대시보드 그리드 레이아웃 */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr 380px;
+    gap: 24px;
+    flex: 1;
+}
+
+/* 카드 공통 스타일 (Glassmorphism) */
+.panel-card {
+    background: var(--color-bg-card);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel-card:hover {
+    border-color: rgba(0, 242, 254, 0.4);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(245, 245, 247, 0.1);
+    padding-bottom: 12px;
+}
+
+.panel-header h2 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-primary);
+    text-shadow: 0 0 8px var(--color-primary-glow);
+    font-family: var(--font-code);
+}
+
+.status-indicator {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    text-shadow: 0 0 5px var(--color-secondary-glow);
+}
+
+/* 4. 세부 컴포넌트 스타일링 */
+
+/* 미션 정보 박스 */
+.mission-desc-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.mission-desc-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.reaction-formula-box {
+    display: flex;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    margin: 8px 0;
+    border-left: 3px solid var(--color-secondary);
+}
+
+.formula {
+    font-family: var(--font-code);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.objective-text {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin-top: 8px;
+}
+
+/* 조작 변수 슬라이더 그룹 */
+.reactant-controllers {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reactant-controllers h3 {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+}
+
+.control-group {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.control-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.reactant-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.reactant-val-display {
+    font-family: var(--font-code);
+    font-size: 14px;
+}
+
+.reactant-val-display strong {
+    font-size: 18px;
+    color: var(--color-primary);
+}
+
+.formula-micro-spec {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+}
+
+/* 사이버 슬라이더 */
+.cyber-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+.cyber-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 10px var(--color-primary);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.cyber-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* 버튼 컴포넌트 */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.cyber-btn {
+    border: none;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.6, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary), #00a8ff);
+    color: var(--color-bg-deep);
+    box-shadow: var(--shadow-neon);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 25px var(--color-primary-glow);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-main);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 중앙 입자 체임버 컴포넌트 */
+.chamber-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+#physicsCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.canvas-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 11, 16, 0.85);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.5s ease;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.overlay-subtitle {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+/* 우측 분석 패널 */
+.chart-container {
+    height: 240px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-family: var(--font-code);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.text-warning {
+    color: var(--color-accent);
+    text-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+.text-success {
+    color: var(--color-success);
+    text-shadow: 0 0 6px var(--color-success-glow);
+}
+
+/* 실시간 프로그레스 바 */
+.progress-bar-container {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* 모달창 */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 8, 0.85);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 999;
+}
+
+.modal-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: #0f111a;
+    border: 2px solid var(--color-success);
+    box-shadow: 0 0 30px var(--color-success-glow);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.2, 0.6, 0.25, 1);
+}
+
+.modal-backdrop.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.modal-card h2 {
+    font-family: var(--font-code);
+    font-size: 28px;
+    color: var(--color-success);
+    margin-bottom: 12px;
+}
+
+.modal-card p {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+/* 라이브 도트 애니메이션 */
+.live-indicator-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--color-primary);
+    animation: pulse 1.5s infinite alternate;
+}
+
+.status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-txt {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* 키프레임 애니메이션 */
+@keyframes pulse {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 5. 반응형 미디어 쿼리 */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .chamber-panel {
+        height: 500px;
+    }
+}

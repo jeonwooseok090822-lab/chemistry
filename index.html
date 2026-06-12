@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoichioLab: 양론 화학 반응 시뮬레이터</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbit&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- 상단 네비게이션 & 헤더 -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>Stoichio<span class="highlight">Lab</span></h1>
+                <span class="badge">v1.0.0 Pro</span>
+            </div>
+            <div class="stage-selector-container">
+                <label for="stageSelect">미션 선택</label>
+                <select id="stageSelect" class="cyber-select">
+                    <!-- JavaScript에서 스테이지가 추가됩니다. -->
+                </select>
+            </div>
+        </header>
+
+        <!-- 메인 대시보드 그리드 -->
+        <main class="dashboard-grid">
+            <!-- 좌측: 미션 보드 및 양론 컨트롤러 -->
+            <section class="control-panel panel-card">
+                <div class="panel-header">
+                    <h2>MISSION CONTROL</h2>
+                    <span id="stageBadge" class="status-indicator">Stage 1</span>
+                </div>
+                
+                <!-- 미션 설명 카드 -->
+                <div class="mission-desc-card">
+                    <h3 id="stageTitle">로딩 중...</h3>
+                    <div class="reaction-formula-box">
+                        <span id="reactionFormula" class="formula">반응식 로딩 중</span>
+                    </div>
+                    <p id="stageObjective" class="objective-text">목표를 분석하는 중입니다...</p>
+                </div>
+
+                <!-- 조작 변수 슬라이더 그룹 -->
+                <div class="reactant-controllers">
+                    <h3>반응물 초기 주입량 설정</h3>
+                    
+                    <div class="control-group" id="reactantA-group">
+                        <div class="control-label-row">
+                            <span class="reactant-name" id="reactantAName">반응물 A</span>
+                            <span class="reactant-val-display"><strong id="reactantAVal">0</strong> 개</span>
+                        </div>
+                        <input type="range" id="reactantASlider" min="0" max="24" value="0" class="cyber-slider">
+                        <div class="formula-micro-spec">필요 계수: <span id="coefA">0</span></div>
+                    </div>
+
+                    <div class="control-group" id="reactantB-group">
+                        <div class="control-label-row">
+                            <span class="reactant-name" id="reactantBName">반응물 B</span>
+                            <span class="reactant-val-display"><strong id="reactantBVal">0</strong> 개</span>
+                        </div>
+                        <input type="range" id="reactantBSlider" min="0" max="24" value="0" class="cyber-slider">
+                        <div class="formula-micro-spec">필요 계수: <span id="coefB">0</span></div>
+                    </div>
+                </div>
+
+                <!-- 조작 변수 2: 가열 온도 조절 (물리 입자 속도 제어) -->
+                <div class="temperature-controller control-group">
+                    <div class="control-label-row">
+                        <span class="reactant-name">체임버 열 가속도 (온도)</span>
+                        <span class="reactant-val-display"><strong id="tempVal">1.0</strong>x</span>
+                    </div>
+                    <input type="range" id="tempSlider" min="0.5" max="3.0" step="0.1" value="1.0" class="cyber-slider">
+                </div>
+
+                <!-- 제어 버튼들 -->
+                <div class="action-buttons">
+                    <button id="btnStart" class="btn cyber-btn btn-primary">
+                        실험 시작 (원소 주입)
+                    </button>
+                    <button id="btnReset" class="btn cyber-btn btn-secondary">실험실 초기화</button>
+                </div>
+            </section>
+
+            <!-- 중앙: 실시간 입자 충돌 체임버 (Canvas) -->
+            <section class="chamber-panel panel-card">
+                <div class="panel-header">
+                    <h2>REACTION CHAMBER</h2>
+                    <div class="status-wrap">
+                        <span class="live-indicator-dot"></span>
+                        <span id="chamberStatus" class="status-txt">STANDBY</span>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="physicsCanvas"></canvas>
+                    
+                    <!-- 가이드 및 안내 오버레이 -->
+                    <div id="canvasOverlay" class="canvas-overlay">
+                        <p class="overlay-title">원소를 주입하고 [실험 시작]을 누르세요.</p>
+                        <p class="overlay-subtitle">화학 법칙(계수비)을 정확히 만족해야 생성물이 남김없이 완성됩니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 우측: 화학 분석기 및 실시간 분석 차트 -->
+            <section class="analyzer-panel panel-card">
+                <div class="panel-header">
+                    <h2>REAL-TIME MOLE ANALYZER</h2>
+                </div>
+                
+                <!-- 실시간 분자 수 그래프 (Canvas) -->
+                <div class="chart-container">
+                    <canvas id="chartCanvas"></canvas>
+                </div>
+
+                <!-- 현황 수치 분석 그리드 -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">반응 완료 진행도</span>
+                        <div class="progress-bar-container">
+                            <div id="reactionProgress" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="progressText" class="stat-value">0%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">한계 반응물 (Limiting Reactant)</span>
+                        <span id="limitingReactantTxt" class="stat-value text-warning">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">현재 생성물 분자 수</span>
+                        <span id="productMoleTxt" class="stat-value text-success">0 / 0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 미션 클리어 성공 모달 -->
+    <div id="clearModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-icon">🏆</div>
+            <h2>MISSION CLEAR!</h2>
+            <p id="modalMsg">정확한 양론 계산으로 완벽한 합성에 성공했습니다!</p>
+            <div class="modal-buttons">
+                <button id="btnNextStage" class="btn cyber-btn btn-primary">다음 실험 진행</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모듈 스크립트 로드 -->
+    <script src="physics.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
